@@ -86,7 +86,8 @@ const processLine = async function (entry) {
                 console.error('WARNING, no Comment for', entry, 'customer: ' + customer);
 
                 if (!activityConf.defaultTicket) {
-                    throw new Error('Could not handle empty response');
+                    console.error('Could not handle empty response');
+                    process.exit(2);
                 } else {
                     entry.info.push(activityConf.defaultTicket);
                 }
